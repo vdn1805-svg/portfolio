@@ -2,6 +2,8 @@
 
 A personal portfolio for AI/ML Engineer roles, built with Next.js, TypeScript and Tailwind CSS.
 
+**Live site:** https://vaishnavi-nanaware.vercel.app
+
 ## Run it
 
 ```bash
