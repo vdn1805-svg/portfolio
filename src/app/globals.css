@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Lets us write dark:hidden, dark:block and so on. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens. Each one becomes a Tailwind class:
+   --color-accent -> bg-accent, text-accent, border-accent */
+@theme {
+  --color-page: #eceef5;
+  --color-tile: #ffffff;
+
+  --color-dark-tile: #111827; /* the dark tile, in both modes */
+
+  --color-stage: #0c1130; /* behind the 3D scenes, in both modes */
+
+  --color-ink: #111827; /* body text */
+  --color-ink-soft: #374151;
+  --color-ink-muted: #4b5563;
+
+  --color-on-dark-muted: #d1d5db;
+  --color-on-dark-label: #a5b4fc;
+
+  --color-accent: #4338ca;
+  --color-accent-hover: #3730a3;
+  --color-accent-text: #3730a3;
+
+  --color-line: #d1d5db;
+  --color-line-soft: #e5e7eb;
+
+  --color-badge-indigo: #e0e7ff;
+  --color-badge-indigo-text: #3730a3;
+  --color-badge-green: #dcfce7;
+  --color-badge-green-text: #166534;
+  --color-badge-amber: #fef3c7;
+  --color-badge-amber-text: #92400e;
+
+  /* Body text: a little smaller than usual, with more space between lines. */
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.7;
+
+  --radius-tile: 24px; /* rounded-tile */
+  --container-page: 1160px; /* max-w-page */
+}
+
+/* Dark mode: the same names with other values, so components do not change. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #0b0f19;
+  --color-tile: #161d2e;
+  --color-dark-tile: #232e4a;
+
+  --color-ink: #f3f4f6;
+  --color-ink-soft: #d1d5db;
+  --color-ink-muted: #a3adbd;
+
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-text: #a5b4fc;
+
+  --color-line: #4b5563;
+  --color-line-soft: #2c374d;
+
+  --color-badge-indigo: #312e81;
+  --color-badge-indigo-text: #c7d2fe;
+  --color-badge-green: #14532d;
+  --color-badge-green-text: #bbf7d0;
+  --color-badge-amber: #713f12;
+  --color-badge-amber-text: #fde68a;
+}
+
+/* Fonts are loaded in layout.tsx, which sets these two variables. */
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* Accent ring by default; dark and accent tiles switch it to white. */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-accent-text));
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
